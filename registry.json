@@ -1,0 +1,1806 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "anyglass",
+  "homepage": "https://github.com/Tristan-stack/anyglass-components",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "theme",
+      "type": "registry:style",
+      "title": "Anyglass theme",
+      "description": "Theme and design tokens of the Anyglass components: colors, one accent, light type, short animations and a light: variant.",
+      "categories": [
+        "theme"
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-toast-in": "toast-in 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+          "animate-sheet-in": "sheet-in 300ms cubic-bezier(0.22, 1, 0.36, 1)",
+          "animate-drawer-in": "drawer-in 300ms cubic-bezier(0.22, 1, 0.36, 1)",
+          "animate-pop-in": "pop-in 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+          "animate-fade-in": "fade-in 240ms ease-out",
+          "animate-pop-out": "pop-out 160ms ease-in forwards",
+          "animate-fade-out": "fade-out 160ms ease-in forwards",
+          "animate-drawer-out": "drawer-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards",
+          "animate-accordion-down": "accordion-down 400ms cubic-bezier(0.22, 1, 0.36, 1)",
+          "animate-accordion-up": "accordion-up 260ms cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        "light": {
+          "ink": "#050507",
+          "snow": "#f5f5f7",
+          "glass-accent": "#d7ff3f",
+          "glass-accent-deep": "#98c200"
+        }
+      },
+      "css": {
+        "@custom-variant light (&:where([data-theme=\"light\"], [data-theme=\"light\"] *, [data-glass-theme=\"light\"], [data-glass-theme=\"light\"] *):not(:where(.glass-world[data-glass-theme=\"dark\"], .glass-world[data-glass-theme=\"dark\"] *)), &:where(.glass-world[data-glass-theme=\"dark\"] .glass-world[data-glass-theme=\"light\"], .glass-world[data-glass-theme=\"dark\"] .glass-world[data-glass-theme=\"light\"] *))": {},
+        "@keyframes toast-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(-8px)"
+          }
+        },
+        "@keyframes sheet-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(32px)"
+          }
+        },
+        "@keyframes drawer-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateX(var(--drawer-from, 32px))"
+          }
+        },
+        "@keyframes pop-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "scale(0.96)"
+          }
+        },
+        "@keyframes fade-in": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes pop-out": {
+          "to": {
+            "opacity": "0",
+            "transform": "scale(0.96)"
+          }
+        },
+        "@keyframes fade-out": {
+          "to": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes drawer-out": {
+          "to": {
+            "opacity": "0",
+            "transform": "translateX(var(--drawer-from, 32px))"
+          }
+        },
+        "@keyframes accordion-down": {
+          "from": {
+            "height": "0",
+            "opacity": "0"
+          },
+          "to": {
+            "height": "var(--radix-accordion-content-height)"
+          }
+        },
+        "@keyframes accordion-up": {
+          "from": {
+            "height": "var(--radix-accordion-content-height)"
+          },
+          "to": {
+            "height": "0",
+            "opacity": "0"
+          }
+        },
+        "@utility type-title": {
+          "font-size": "21px",
+          "line-height": "26px",
+          "font-weight": "300",
+          "letter-spacing": "-0.02em"
+        },
+        "@utility type-label": {
+          "font-size": "13px",
+          "line-height": "18px",
+          "color": "rgb(255 255 255 / 0.74)"
+        },
+        "@utility type-meta": {
+          "font-family": "var(--font-mono)",
+          "font-size": "11px",
+          "line-height": "16px",
+          "color": "rgb(255 255 255 / 0.62)"
+        },
+        "@utility num-thin": {
+          "font-weight": "300",
+          "letter-spacing": "-0.03em",
+          "font-variant-numeric": "tabular-nums"
+        },
+        "@utility num-dot": {
+          "font-family": "var(--font-doto, ui-monospace), monospace",
+          "font-weight": "700",
+          "font-variation-settings": "\"ROND\" 100",
+          "font-variant-numeric": "tabular-nums"
+        },
+        "@utility type-serif": {
+          "font-family": "var(--font-instrument, \"Times New Roman\"), serif",
+          "font-style": "italic",
+          "font-weight": "400",
+          "letter-spacing": "-0.03em"
+        }
+      },
+      "docs": "These components run on the Anyglass engine (@anyglass/react), a paid package this command does not install."
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "A liquid glass button with text, milky for the main action or clear for the others. With href, a link of your app. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/button.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "icon-button",
+      "type": "registry:component",
+      "title": "Icon Button",
+      "description": "A round liquid glass icon button: a single icon, and a label for screen readers. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/icon-button.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slide-to-confirm",
+      "type": "registry:component",
+      "title": "Slide to Confirm",
+      "description": "A liquid glass slide-to-confirm button, for actions that should not happen by accident. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/slide-to-confirm.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/slide-to-confirm.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drop-menu",
+      "type": "registry:component",
+      "title": "Drop Menu",
+      "description": "A liquid glass speed dial: a round button that splits into drops, one per action. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/drop-menu.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/drop-menu.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text-field",
+      "type": "registry:component",
+      "title": "Text Field",
+      "description": "A liquid glass text field with its label and an optional hint. 16 px text, so iPhones do not zoom in. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/text-field.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/text-field.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "amount-field",
+      "type": "registry:component",
+      "title": "Amount Field",
+      "description": "A liquid glass amount field: large thin figures next to their currency, and the number pad on a phone. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/amount-field.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/amount-field.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-field",
+      "type": "registry:component",
+      "title": "Code Field",
+      "description": "A liquid glass OTP input: a one-time code in cells. One hidden input takes the typing, so number pads and iPhone code autofill work. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/code-field.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/code-field.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "A liquid glass switch: the track lights up in the accent color, the milky lens thumb slides and stretches. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/switch.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/switch.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "description": "A liquid glass slider: a track filled up to the value and a milky lens thumb that stretches while you drag it. One value or a range. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/slider.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/slider.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "A liquid glass segmented control: two or three choices in a capsule, where a milky lens slides under the active one. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "choice-group",
+      "type": "registry:component",
+      "title": "Choice Group",
+      "description": "A liquid glass radio group: one choice among pills that wrap to the next line; the chosen one turns milky. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/choice-group.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/choice-group.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "check-button",
+      "type": "registry:component",
+      "title": "Check Button",
+      "description": "A round liquid glass checkbox: a dashed ring until checked, then milky glass with a check. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/check-button.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/check-button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt Input",
+      "description": "A liquid glass message field: attached files, a model picker, a field that grows, and a send button that turns into stop. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/prompt-input.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/prompt-input.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sign-in-card",
+      "type": "registry:component",
+      "title": "Sign In Card",
+      "description": "A liquid glass login form on a card: provider buttons, email and password, a milky sign-in button, and a title with a word in serif. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/sign-in-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/sign-in-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dial",
+      "type": "registry:component",
+      "title": "Dial",
+      "description": "A liquid glass dial for a level or a temperature: a drop on the rim marks the value, with a light inside and a ring of dots. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/dial.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/dial.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "wheel-picker",
+      "type": "registry:component",
+      "title": "Wheel Picker",
+      "description": "A liquid glass wheel picker for a time or a duration: a lens magnifies the chosen values, and the others fade with distance. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/wheel-picker.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/wheel-picker.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "color-drop",
+      "type": "registry:component",
+      "title": "Color Drop",
+      "description": "A liquid glass color picker in a field of dots: a drop slides over them, magnifies the one it is on and takes its color. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/color-drop.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/color-drop.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "appearance-picker",
+      "type": "registry:component",
+      "title": "Appearance Picker",
+      "description": "A liquid glass theme switcher for light, dark or both: day on one side, night on the other, and a drop on the seam to drag across. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/appearance-picker.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/appearance-picker.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "file-drop",
+      "type": "registry:component",
+      "title": "File Drop",
+      "description": "A liquid glass file upload: a tray to drop files on. Each file is a drop that moves closer as it uploads, then merges into the tray. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/file-drop.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/file-drop.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "range-filter",
+      "type": "registry:component",
+      "title": "Range Filter",
+      "description": "A liquid glass price range slider on its own histogram: a band between two drops bends the bars it covers, and the results are counted live. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/range-filter.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/range-filter.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "number-field",
+      "type": "registry:component",
+      "title": "Number Field",
+      "description": "A liquid glass number field between two round buttons: at the lowest or highest value, the button that no longer applies merges into the field. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/number-field.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "A liquid glass select: one piece of glass stretches from the field over the options, then closes again on the choice. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/select.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/select.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-range",
+      "type": "registry:component",
+      "title": "Date Range",
+      "description": "A liquid glass date range picker: a drop on the first and the last day, joined by a band of glass on each week. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/button",
+        "Tristan-stack/anyglass-components/popover",
+        "Tristan-stack/anyglass-components/sheet"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/date-range.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/date-range.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "nav-bar",
+      "type": "registry:component",
+      "title": "Navbar",
+      "description": "A liquid glass navbar: a lens capsule, and a smaller lens that slides to the hovered link and magnifies its label. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/nav-bar.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/nav-bar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tab-bar",
+      "type": "registry:component",
+      "title": "Tab Bar",
+      "description": "A liquid glass tab bar for the bottom of the screen: a lens capsule, a lens that follows the pointer, and an action button. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/tab-bar.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/tab-bar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "description": "A liquid glass sidebar: a frosted panel with groups of links, and a milky lens that slides to the hovered one. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "Liquid glass tabs in a capsule: a milky lens slides under the active tab, whatever the width of each label. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/tabs.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "floating-toolbar",
+      "type": "registry:component",
+      "title": "Floating Toolbar",
+      "description": "A liquid glass floating toolbar, as on visionOS: a capsule of round tools, where a milky lens magnifies the active one and slides to the hovered tool. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/floating-toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/floating-toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stepper",
+      "type": "registry:component",
+      "title": "Stepper",
+      "description": "A liquid glass stepper: steps on a line, and a bright drop that flows from one step to the next. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/stepper.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "A liquid glass dialog: a modal window in floating frosted glass over a dimmed page. Focus, Escape and outside clicks handled by Radix. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "Drawer",
+      "description": "A liquid glass drawer that slides in from the side, joined to the edge of the window by curved corners. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/drawer.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sheet",
+      "type": "registry:component",
+      "title": "Sheet",
+      "description": "A dark liquid glass bottom sheet with rounded top corners, joined to the bottom edge by curved corners. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/sheet.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dropdown-menu",
+      "type": "registry:component",
+      "title": "Dropdown Menu",
+      "description": "A liquid glass dropdown menu next to its trigger, frosted, with icons, shortcuts, checkable items and separators. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "popover",
+      "type": "registry:component",
+      "title": "Popover",
+      "description": "A liquid glass popover for rich content next to its trigger: a form, a preview, settings. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/popover.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/popover.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "A liquid glass tooltip: a short label in a smoked capsule, on hover or focus, readable on any background. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "A liquid glass toast: a smoked notification that drops in at the top of the screen, with a one-line hook to show it. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/toast.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/toast.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command Palette",
+      "description": "A liquid glass command palette on ⌘K: search, grouped commands with their shortcuts, and a milky lens that slides to the active row. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/command-palette.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "A liquid glass notification stack: the newest in front, two peeking under it; it opens into a list you can dismiss one by one. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/notification-stack.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/notification-stack.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "edge-tab",
+      "type": "registry:component",
+      "title": "Edge Tab",
+      "description": "A liquid glass side tab glued to the edge of the screen: pressed or pulled, the same drop of glass grows into a panel. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "overlays"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/edge-tab.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/edge-tab.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card",
+      "type": "registry:component",
+      "title": "Card",
+      "description": "A liquid glass card, optionally a lens or lit from inside, with header, title, description, content and footer parts. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/card-light"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card-light",
+      "type": "registry:component",
+      "title": "Card Light",
+      "description": "A colored light inside a liquid glass card, with six presets so that neighboring cards differ. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/card-light.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/card-light.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chip",
+      "type": "registry:component",
+      "title": "Chip",
+      "description": "A liquid glass chip: a small capsule for a filter, a tag or a status, in a monospace font. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/chip.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/chip.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar",
+      "type": "registry:component",
+      "title": "Avatar",
+      "description": "A liquid glass avatar with one or two initials, in three sizes from 28 to 48 px, milky for the current user. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/avatar.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stat",
+      "type": "registry:component",
+      "title": "Stat",
+      "description": "A key figure for a liquid glass card: a label, a thin value with tabular figures, a quiet unit.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/stat.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/stat.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dot-progress",
+      "type": "registry:component",
+      "title": "Dot Progress",
+      "description": "A progress bar made of dots: solid dots over pale ones, stopping on a whole dot.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/dot-progress.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/dot-progress.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "A liquid glass accordion: questions in cards that open and close smoothly to the height of their answer. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/accordion.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "announcement",
+      "type": "registry:component",
+      "title": "Announcement",
+      "description": "A liquid glass announcement banner for the top of a page: a small badge, one line, a call to action, and a slow light drifting inside. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/announcement.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/announcement.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "testimonial-card",
+      "type": "registry:component",
+      "title": "Testimonial Card",
+      "description": "A testimonial in a liquid glass card with a wide refracting rim and a light inside. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/testimonial-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/testimonial-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "privacy-glass",
+      "type": "registry:component",
+      "title": "Privacy Glass",
+      "description": "A pane of liquid glass over a balance, a card number or a code: its frost makes the text unreadable, and clears into a lens while you press it. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/privacy-glass.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/privacy-glass.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "compare",
+      "type": "registry:component",
+      "title": "Compare",
+      "description": "A liquid glass before and after slider: two versions of an image, a thin lens on the seam that bends both, and a drop to drag. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/compare.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/compare.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line Chart",
+      "description": "A liquid glass line chart: a drop slides along a thin curve, magnifies and bends it, and shows the value and the date of the point. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/line-chart.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "world-clock",
+      "type": "registry:component",
+      "title": "World Clock",
+      "description": "A liquid glass world clock: one band of 24 hours per city, light by day and starry by night, and a drop across all of them to read every local time. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/world-clock.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/world-clock.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "activity-sky",
+      "type": "registry:component",
+      "title": "Activity Sky",
+      "description": "A liquid glass activity heatmap, drawn as a night sky: a star for each day, the longest streak as a constellation, and a lens that reads a day. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/activity-sky.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/activity-sky.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-bubbles",
+      "type": "registry:component",
+      "title": "Chat Bubbles",
+      "description": "Liquid glass chat bubbles: the messages one person sends in a row melt into a single glass, and three drops touch while someone writes. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/popover"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/chat-bubbles.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/chat-bubbles.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "A liquid glass carousel: images pass under a thick pane whose edge folds the one that comes in, while the middle shows it flat and sharp. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/carousel.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/carousel.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "calendar-card",
+      "type": "registry:component",
+      "title": "Calendar Card",
+      "description": "A liquid glass calendar with events: a clear lens marks the selected day and slides from one day to the next. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/calendar-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/calendar-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "planner-card",
+      "type": "registry:component",
+      "title": "Planner Card",
+      "description": "A liquid glass day planner with two sides: the selected day and its reminders on one, the month on the other. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/planner-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/planner-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "player-card",
+      "type": "registry:component",
+      "title": "Player Card",
+      "description": "A liquid glass music player card, as on visionOS: a sharp cover, the title, the progress and round controls. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/player-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/player-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-card",
+      "type": "registry:component",
+      "title": "Profile Card",
+      "description": "A liquid glass profile card: a wide rim that bends the background hard, a light inside, figures and a follow button. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/profile-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/profile-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "weather-card",
+      "type": "registry:component",
+      "title": "Weather Card",
+      "description": "A liquid glass weather widget: the temperature in dot matrix, the sky in serif, the next hours in a band, and a light that follows the weather. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/weather-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/weather-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "countdown-card",
+      "type": "registry:component",
+      "title": "Countdown Card",
+      "description": "A liquid glass countdown to a launch or an event: days, hours, minutes and seconds in dot matrix, on tiles, with an optional milky button. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/countdown-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/countdown-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ticker-card",
+      "type": "registry:component",
+      "title": "Ticker Card",
+      "description": "A liquid glass stock ticker: a live price in dot matrix, its change, a fine chart that flows from one range to the next, and a light that turns green or red. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/ticker-card.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/ticker-card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "now-playing",
+      "type": "registry:component",
+      "title": "Now Playing",
+      "description": "A liquid glass mini player, as on visionOS: round controls, the track in a smoked well with its progress, and side buttons that a phone leaves out. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/now-playing.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/now-playing.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice Orb",
+      "description": "A liquid glass orb for a voice interface: a slow light inside, and a field of fine dots around that opens with the voice. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/voice-orb.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/voice-orb.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drop-timer",
+      "type": "registry:component",
+      "title": "Drop Timer",
+      "description": "A liquid glass timer that runs like an hourglass: a drop empties into another through a thin thread, with the time left inside. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/button"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/drop-timer.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/drop-timer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "video-player",
+      "type": "registry:component",
+      "title": "Video Player",
+      "description": "A liquid glass video player: a large play button over the image, which moves down into the control bar during playback. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "widgets"
+      ],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/video-player.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/video-player.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pricing-plans",
+      "type": "registry:component",
+      "title": "Pricing Plans",
+      "description": "A liquid glass pricing table: two to four plans on the page, and one thick pane that slides to the one people look at, then back to the one you suggest. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "blocks"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/button",
+        "Tristan-stack/anyglass-components/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/pricing-plans.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/pricing-plans.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "email-capture",
+      "type": "registry:component",
+      "title": "Email Capture",
+      "description": "A liquid glass newsletter form, also for a waitlist: one capsule that closes on itself into a drop once the address is sent. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "blocks"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/button"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/email-capture.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/email-capture.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "logo-row",
+      "type": "registry:component",
+      "title": "Logo Row",
+      "description": "A liquid glass logo marquee: logos drift pale behind a thick pane, turn large and clear under it, and bend at its edge as they come and go. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "blocks"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/logo-row.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/logo-row.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "feature-grid",
+      "type": "registry:component",
+      "title": "Feature Grid",
+      "description": "A liquid glass bento grid: cards of different sizes and a single light for all of them, which goes to the card people look at, then back to the main one. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "blocks"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/feature-grid.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/feature-grid.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "consent",
+      "type": "registry:component",
+      "title": "Consent",
+      "description": "A liquid glass cookie banner: a small card that asks before you measure anything, then folds into a drop that opens the choice again at any time. Needs the paid Anyglass engine, @anyglass/react.",
+      "categories": [
+        "blocks"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tristan-stack/anyglass-components/theme",
+        "Tristan-stack/anyglass-components/button",
+        "Tristan-stack/anyglass-components/switch"
+      ],
+      "files": [
+        {
+          "path": "components/anyglass/consent.tsx",
+          "type": "registry:component",
+          "target": "components/anyglass/consent.tsx"
+        }
+      ]
+    }
+  ]
+}
