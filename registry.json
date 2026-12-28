@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "anyglass",
-  "homepage": "https://github.com/Tristan-stack/anyglass-components",
+  "homepage": "https://anyglass.dev",
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
@@ -133,7 +133,7 @@
           "letter-spacing": "-0.03em"
         }
       },
-      "docs": "These components run on the Anyglass engine (@anyglass/react), a paid package this command does not install."
+      "docs": "These components run on the Anyglass engine (@anyglass/react), a paid package this command does not install.\nNot in your project yet? https://anyglass.dev/docs/installation\nA component asks for something the engine does not have? Update it: npm install @anyglass/react@latest"
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",

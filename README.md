@@ -10,11 +10,11 @@ They run on Anyglass, a WebGL2 engine that bends and blurs what is behind each s
 
 Recorded in a browser, not a video effect. Each number in the code drives the glass next to it, and the same component runs on your own site.
 
-The website, where licenses are sold, opens soon.
+[Website](https://anyglass.dev) · [Live components](https://anyglass.dev/components) · [Playground](https://anyglass.dev/playground) · [Pricing](https://anyglass.dev/#pricing) · [Changelog](https://anyglass.dev/docs/changelog)
 
 ## Usage
 
-With the engine installed, add a component:
+With [the engine installed](https://anyglass.dev/docs/installation), add a component:
 
 ```bash
 npx shadcn@latest add Tristan-stack/anyglass-components/button
@@ -26,31 +26,31 @@ The file lands in `components/anyglass/` and is yours to change. The [examples](
 
 **Actions**
 
-[Button](components/anyglass/button.tsx) · [Icon Button](components/anyglass/icon-button.tsx) · [Slide to Confirm](components/anyglass/slide-to-confirm.tsx) · [Drop Menu](components/anyglass/drop-menu.tsx)
+[Button](https://anyglass.dev/components/button) · [Icon Button](https://anyglass.dev/components/icon-button) · [Slide to Confirm](https://anyglass.dev/components/slide-to-confirm) · [Drop Menu](https://anyglass.dev/components/drop-menu)
 
 **Forms**
 
-[Text Field](components/anyglass/text-field.tsx) · [Amount Field](components/anyglass/amount-field.tsx) · [Code Field](components/anyglass/code-field.tsx) · [Switch](components/anyglass/switch.tsx) · [Slider](components/anyglass/slider.tsx) · [Segmented Control](components/anyglass/segmented-control.tsx) · [Choice Group](components/anyglass/choice-group.tsx) · [Check Button](components/anyglass/check-button.tsx) · [Prompt Input](components/anyglass/prompt-input.tsx) · [Sign In Card](components/anyglass/sign-in-card.tsx) · [Dial](components/anyglass/dial.tsx) · [Wheel Picker](components/anyglass/wheel-picker.tsx) · [Color Drop](components/anyglass/color-drop.tsx) · [Appearance Picker](components/anyglass/appearance-picker.tsx) · [File Drop](components/anyglass/file-drop.tsx) · [Range Filter](components/anyglass/range-filter.tsx) · [Number Field](components/anyglass/number-field.tsx) · [Select](components/anyglass/select.tsx) · [Date Range](components/anyglass/date-range.tsx)
+[Text Field](https://anyglass.dev/components/text-field) · [Amount Field](https://anyglass.dev/components/amount-field) · [Code Field](https://anyglass.dev/components/code-field) · [Switch](https://anyglass.dev/components/switch) · [Slider](https://anyglass.dev/components/slider) · [Segmented Control](https://anyglass.dev/components/segmented-control) · [Choice Group](https://anyglass.dev/components/choice-group) · [Check Button](https://anyglass.dev/components/check-button) · [Prompt Input](https://anyglass.dev/components/prompt-input) · [Sign In Card](https://anyglass.dev/components/sign-in-card) · [Dial](https://anyglass.dev/components/dial) · [Wheel Picker](https://anyglass.dev/components/wheel-picker) · [Color Drop](https://anyglass.dev/components/color-drop) · [Appearance Picker](https://anyglass.dev/components/appearance-picker) · [File Drop](https://anyglass.dev/components/file-drop) · [Range Filter](https://anyglass.dev/components/range-filter) · [Number Field](https://anyglass.dev/components/number-field) · [Select](https://anyglass.dev/components/select) · [Date Range](https://anyglass.dev/components/date-range)
 
 **Navigation**
 
-[Navbar](components/anyglass/nav-bar.tsx) · [Tab Bar](components/anyglass/tab-bar.tsx) · [Sidebar](components/anyglass/sidebar.tsx) · [Tabs](components/anyglass/tabs.tsx) · [Floating Toolbar](components/anyglass/floating-toolbar.tsx) · [Stepper](components/anyglass/stepper.tsx)
+[Navbar](https://anyglass.dev/components/nav-bar) · [Tab Bar](https://anyglass.dev/components/tab-bar) · [Sidebar](https://anyglass.dev/components/sidebar) · [Tabs](https://anyglass.dev/components/tabs) · [Floating Toolbar](https://anyglass.dev/components/floating-toolbar) · [Stepper](https://anyglass.dev/components/stepper)
 
 **Overlays**
 
-[Dialog](components/anyglass/dialog.tsx) · [Drawer](components/anyglass/drawer.tsx) · [Sheet](components/anyglass/sheet.tsx) · [Dropdown Menu](components/anyglass/dropdown-menu.tsx) · [Popover](components/anyglass/popover.tsx) · [Tooltip](components/anyglass/tooltip.tsx) · [Toast](components/anyglass/toast.tsx) · [Command Palette](components/anyglass/command-palette.tsx) · [Notification Stack](components/anyglass/notification-stack.tsx) · [Edge Tab](components/anyglass/edge-tab.tsx)
+[Dialog](https://anyglass.dev/components/dialog) · [Drawer](https://anyglass.dev/components/drawer) · [Sheet](https://anyglass.dev/components/sheet) · [Dropdown Menu](https://anyglass.dev/components/dropdown-menu) · [Popover](https://anyglass.dev/components/popover) · [Tooltip](https://anyglass.dev/components/tooltip) · [Toast](https://anyglass.dev/components/toast) · [Command Palette](https://anyglass.dev/components/command-palette) · [Notification Stack](https://anyglass.dev/components/notification-stack) · [Edge Tab](https://anyglass.dev/components/edge-tab)
 
 **Display**
 
-[Card](components/anyglass/card.tsx) · [Card Light](components/anyglass/card-light.tsx) · [Chip](components/anyglass/chip.tsx) · [Avatar](components/anyglass/avatar.tsx) · [Stat](components/anyglass/stat.tsx) · [Dot Progress](components/anyglass/dot-progress.tsx) · [Accordion](components/anyglass/accordion.tsx) · [Announcement](components/anyglass/announcement.tsx) · [Testimonial Card](components/anyglass/testimonial-card.tsx) · [Privacy Glass](components/anyglass/privacy-glass.tsx) · [Compare](components/anyglass/compare.tsx) · [Line Chart](components/anyglass/line-chart.tsx) · [World Clock](components/anyglass/world-clock.tsx) · [Activity Sky](components/anyglass/activity-sky.tsx) · [Chat Bubbles](components/anyglass/chat-bubbles.tsx) · [Carousel](components/anyglass/carousel.tsx)
+[Card](https://anyglass.dev/components/card) · [Card Light](https://anyglass.dev/components/card-light) · [Chip](https://anyglass.dev/components/chip) · [Avatar](https://anyglass.dev/components/avatar) · [Stat](https://anyglass.dev/components/stat) · [Dot Progress](https://anyglass.dev/components/dot-progress) · [Accordion](https://anyglass.dev/components/accordion) · [Announcement](https://anyglass.dev/components/announcement) · [Testimonial Card](https://anyglass.dev/components/testimonial-card) · [Privacy Glass](https://anyglass.dev/components/privacy-glass) · [Compare](https://anyglass.dev/components/compare) · [Line Chart](https://anyglass.dev/components/line-chart) · [World Clock](https://anyglass.dev/components/world-clock) · [Activity Sky](https://anyglass.dev/components/activity-sky) · [Chat Bubbles](https://anyglass.dev/components/chat-bubbles) · [Carousel](https://anyglass.dev/components/carousel)
 
 **Widgets**
 
-[Calendar Card](components/anyglass/calendar-card.tsx) · [Planner Card](components/anyglass/planner-card.tsx) · [Player Card](components/anyglass/player-card.tsx) · [Profile Card](components/anyglass/profile-card.tsx) · [Weather Card](components/anyglass/weather-card.tsx) · [Countdown Card](components/anyglass/countdown-card.tsx) · [Ticker Card](components/anyglass/ticker-card.tsx) · [Now Playing](components/anyglass/now-playing.tsx) · [Voice Orb](components/anyglass/voice-orb.tsx) · [Drop Timer](components/anyglass/drop-timer.tsx) · [Video Player](components/anyglass/video-player.tsx)
+[Calendar Card](https://anyglass.dev/components/calendar-card) · [Planner Card](https://anyglass.dev/components/planner-card) · [Player Card](https://anyglass.dev/components/player-card) · [Profile Card](https://anyglass.dev/components/profile-card) · [Weather Card](https://anyglass.dev/components/weather-card) · [Countdown Card](https://anyglass.dev/components/countdown-card) · [Ticker Card](https://anyglass.dev/components/ticker-card) · [Now Playing](https://anyglass.dev/components/now-playing) · [Voice Orb](https://anyglass.dev/components/voice-orb) · [Drop Timer](https://anyglass.dev/components/drop-timer) · [Video Player](https://anyglass.dev/components/video-player)
 
 **Blocks**
 
-[Pricing Plans](components/anyglass/pricing-plans.tsx) · [Email Capture](components/anyglass/email-capture.tsx) · [Logo Row](components/anyglass/logo-row.tsx) · [Feature Grid](components/anyglass/feature-grid.tsx) · [Consent](components/anyglass/consent.tsx)
+[Pricing Plans](https://anyglass.dev/components/pricing-plans) · [Email Capture](https://anyglass.dev/components/email-capture) · [Logo Row](https://anyglass.dev/components/logo-row) · [Feature Grid](https://anyglass.dev/components/feature-grid) · [Consent](https://anyglass.dev/components/consent)
 
 ## License
 
