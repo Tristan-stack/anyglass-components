@@ -98,6 +98,8 @@ const STEP = 5;
 const JUMP = 10;
 /** ms before the loading spinner is shown */
 const PATIENCE = 300;
+/** ms before a second try, when the video fails to load */
+const RETRY = 800;
 const SPEEDS = [1, 1.25, 1.5, 2];
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 const FADE = "transition-opacity duration-300 motion-reduce:transition-none";
@@ -199,6 +201,8 @@ function Player({
 
   const nap = useRef(0);
   const patience = useRef(0);
+  const again = useRef(0);
+  const retried = useRef(false);
   const byKeys = useRef(false);
   const woke = useRef(false);
   const scrub = useRef<{ resume: boolean; next: number | null } | null>(null);
@@ -238,6 +242,8 @@ function Player({
     const film = video.current;
     if (!film) return;
     setRefused(false);
+    clearTimeout(again.current);
+    if (film.error) film.load();
     film.play().catch((reason: unknown) => {
       // An `AbortError` only means that it was paused before it could start.
       if (reason instanceof DOMException && reason.name === "NotAllowedError") setRefused(pressed);
@@ -247,6 +253,12 @@ function Player({
     if (broken) retry();
     else if (video.current?.paused) play();
     else video.current?.pause();
+  };
+  // Before the first play, try to load once more. A phone can refuse a first load, then accept the next one.
+  const fail = () => {
+    if (started || playing || retried.current) return setBroken(true);
+    retried.current = true;
+    again.current = window.setTimeout(() => video.current?.load(), RETRY);
   };
   const retry = () => {
     setBroken(false);
@@ -293,7 +305,7 @@ function Player({
     if (film.readyState >= HTMLMediaElement.HAVE_METADATA) ready();
     // A new <video> also reports no source until it starts to load.
     const check = setTimeout(() => {
-      if (film.error || film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setBroken(true);
+      if (!retried.current && (film.error || film.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)) fail();
     }, 100);
     return () => clearTimeout(check);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once on mount
@@ -312,6 +324,7 @@ function Player({
     () => () => {
       clearTimeout(nap.current);
       clearTimeout(patience.current);
+      clearTimeout(again.current);
     },
     [],
   );
@@ -533,12 +546,12 @@ function Player({
             }}
             onVolumeChange={(event) => setSound({ volume: event.currentTarget.volume, muted: event.currentTarget.muted })}
             onRateChange={(event) => setSpeed(event.currentTarget.playbackRate)}
-            onError={() => setBroken(true)}
+            onError={fail}
           >
             {typeof src === "string"
               ? null
               : // The other sources are fallbacks, so only an error on the last one counts.
-                src.map((source, index) => <source key={source.src} src={source.src} type={source.type} onError={index === src.length - 1 ? () => setBroken(true) : undefined} />)}
+                src.map((source, index) => <source key={source.src} src={source.src} type={source.type} onError={index === src.length - 1 ? fail : undefined} />)}
             {captions.map((file) => (
               <track key={file.src} kind="captions" src={file.src} srcLang={file.srcLang} label={file.label} />
             ))}
