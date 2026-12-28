@@ -6,6 +6,10 @@
 
 They run on Anyglass, a WebGL2 engine that bends and blurs what is behind each surface, in Chrome, Edge and Safari, iPhone included. The engine, `@anyglass/react`, is a paid package. It is not in this repository, and almost every component needs it.
 
+![A mouse drags the numbers of the code, and the glass next to it follows: its edge bends more, it frosts, then the square becomes a circle](media/live.webp)
+
+Recorded in a browser, not a video effect. Each number in the code drives the glass next to it, and the same component runs on your own site.
+
 The website, where licenses are sold, opens soon.
 
 ## Usage
