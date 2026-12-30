@@ -12,6 +12,10 @@ export type LogoRowItem = {
   logo: ReactNode;
   /** Makes the logo a link. */
   href?: string;
+  /** `rel` of the link. Use "sponsored" when the place is paid for. */
+  rel?: string;
+  /** `target` of the link. */
+  target?: string;
   /** Scale relative to the other logos. Defaults to 1. */
   size?: number;
 };
@@ -183,7 +187,7 @@ export function LogoRow({ items, title, as: Title = "h2", label = "Partners", pa
     const copies = Math.ceil(places / count) * count;
     return Array.from({ length: copies }, (_, copy) => {
       const step = mod(copy - middle - from, copies);
-      const { logo, href, size = 1 } = items[copy % count];
+      const { logo, href, rel, target, size = 1 } = items[copy % count];
       const shared = {
         hidden: step >= places,
         "data-place": from + step,
@@ -203,7 +207,7 @@ export function LogoRow({ items, title, as: Title = "h2", label = "Partners", pa
       );
       // Pointer only. Keyboard and screen readers use the list below.
       return href ? (
-        <AppLink key={copy} href={href} tabIndex={-1} {...shared}>
+        <AppLink key={copy} href={href} rel={rel} target={target} tabIndex={-1} {...shared}>
           {drawn}
         </AppLink>
       ) : (
@@ -264,7 +268,7 @@ export function LogoRow({ items, title, as: Title = "h2", label = "Partners", pa
               "motion-reduce:pointer-events-auto motion-reduce:static motion-reduce:flex motion-reduce:w-auto motion-reduce:translate-x-0 motion-reduce:flex-wrap motion-reduce:items-center motion-reduce:justify-center motion-reduce:gap-x-10 motion-reduce:gap-y-6 motion-reduce:@min-[540px]:gap-x-14 motion-reduce:px-6",
             )}
           >
-            {items.map(({ name, logo, href, size = 1 }, index) => {
+            {items.map(({ name, logo, href, rel, target, size = 1 }, index) => {
               const content = (
                 <>
                   <span className="sr-only">{name}</span>
@@ -281,7 +285,7 @@ export function LogoRow({ items, title, as: Title = "h2", label = "Partners", pa
               return (
                 <li key={index}>
                   {href ? (
-                    <AppLink href={href} onFocus={(event) => onFocus(event, index)} className={cn(box, "motion-reduce:rounded-lg motion-reduce:outline-offset-4 motion-reduce:outline-white/80 motion-reduce:focus-visible:outline-2 light:motion-reduce:outline-ink/70")}>
+                    <AppLink href={href} rel={rel} target={target} onFocus={(event) => onFocus(event, index)} className={cn(box, "motion-reduce:rounded-lg motion-reduce:outline-offset-4 motion-reduce:outline-white/80 motion-reduce:focus-visible:outline-2 light:motion-reduce:outline-ink/70")}>
                       {content}
                     </AppLink>
                   ) : (

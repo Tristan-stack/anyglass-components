@@ -4,7 +4,7 @@
 
 71 liquid glass components for React and Tailwind CSS.
 
-They run on Anyglass, a WebGL2 engine that bends and blurs what is behind each surface, in Chrome, Edge and Safari, iPhone included. The engine, `@anyglass/react`, is a paid package. It is not in this repository, and almost every component needs it.
+They run on Anyglass, a WebGL2 engine that bends and blurs what is behind each surface, in Chrome, Edge and Safari, iPhone included. The engine, `@anyglass/react`, is a paid package. It is not in this repository, and almost every component needs it. A license is paid once: $99 for one developer and their own projects, commercial ones included, or $299 for up to 10 developers and client work.
 
 ![A mouse drags the numbers of the code, and the glass next to it follows: its edge bends more, it frosts, then the square becomes a circle](media/live.webp)
 
@@ -21,6 +21,10 @@ npx shadcn@latest add Tristan-stack/anyglass-components/button
 ```
 
 The file lands in `components/anyglass/` and is yours to change. The [examples](examples) show many of them in use. The images and videos they load are not included.
+
+## Does it work in Safari and on iPhone?
+
+Yes. The engine draws with WebGL2, so the edge bends in Safari too. Firefox is not fully supported yet. See [browser support](https://anyglass.dev/browser-support), [why liquid glass breaks in Safari](https://anyglass.dev/guides/liquid-glass-safari) and [how the React libraries compare](https://anyglass.dev/compare).
 
 ## Components
 
