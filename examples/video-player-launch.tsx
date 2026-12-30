@@ -29,7 +29,7 @@ export default function VideoPlayerLaunch() {
       <VideoPlayer
         ref={video}
         src={[
-          { src: `${FILM}.webm`, type: 'video/webm; codecs="av01.0.09M.10"' },
+          { src: `${FILM}-av1.mp4`, type: 'video/mp4; codecs="av01.0.09M.10"' },
           { src: `${FILM}.mp4`, type: "video/mp4" },
         ]}
         poster={`${FILM}-drops.webp`}
