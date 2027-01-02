@@ -24,7 +24,7 @@ The file lands in `components/anyglass/` and is yours to change. The [examples](
 
 ## Does it work in Safari and on iPhone?
 
-Yes. The engine draws with WebGL2, so the edge bends in Safari too. Firefox is not fully supported yet. See [browser support](https://anyglass.dev/browser-support), [why liquid glass breaks in Safari](https://anyglass.dev/guides/liquid-glass-safari) and [how the React libraries compare](https://anyglass.dev/compare).
+Yes. The engine draws with WebGL2, so the edge bends in Safari too. Firefox is still in testing. See [browser support](https://anyglass.dev/browser-support), [why liquid glass breaks in Safari](https://anyglass.dev/guides/liquid-glass-safari) and [how the React libraries compare](https://anyglass.dev/compare).
 
 ## Components
 
